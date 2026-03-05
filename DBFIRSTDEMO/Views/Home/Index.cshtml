@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <h1>Dashboard</h1>
+    <span class="badge-status badge-success">● Live</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:28px;">
+    <a asp-controller="Home" asp-action="List" style="text-decoration:none;">
+        <div class="content-card" style="padding:22px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:box-shadow 0.2s;"
+             onmouseover="this.style.boxShadow='0 4px 16px rgba(14,165,233,0.18)'"
+             onmouseout="this.style.boxShadow=''">
+            <div style="font-size:36px;">👨‍🎓</div>
+            <div>
+                <div style="font-size:13px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">Students</div>
+                <div style="font-size:22px;font-weight:700;color:#1a2035;">View All</div>
+            </div>
+        </div>
+    </a>
+
+    <a asp-controller="StudentMark" asp-action="Index" style="text-decoration:none;">
+        <div class="content-card" style="padding:22px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:box-shadow 0.2s;"
+             onmouseover="this.style.boxShadow='0 4px 16px rgba(16,185,129,0.18)'"
+             onmouseout="this.style.boxShadow=''">
+            <div style="font-size:36px;">📊</div>
+            <div>
+                <div style="font-size:13px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">Marks</div>
+                <div style="font-size:22px;font-weight:700;color:#1a2035;">Manage</div>
+            </div>
+        </div>
+    </a>
+
+    <a asp-controller="Home" asp-action="Logs" style="text-decoration:none;">
+        <div class="content-card" style="padding:22px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:box-shadow 0.2s;"
+             onmouseover="this.style.boxShadow='0 4px 16px rgba(245,158,11,0.18)'"
+             onmouseout="this.style.boxShadow=''">
+            <div style="font-size:36px;">📋</div>
+            <div>
+                <div style="font-size:13px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">Audit Logs</div>
+                <div style="font-size:22px;font-weight:700;color:#1a2035;">History</div>
+            </div>
+        </div>
+    </a>
+
+    <a asp-controller="Attendance" asp-action="Index" style="text-decoration:none;">
+        <div class="content-card" style="padding:22px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:box-shadow 0.2s;"
+             onmouseover="this.style.boxShadow='0 4px 16px rgba(99,102,241,0.18)'"
+             onmouseout="this.style.boxShadow=''">
+            <div style="font-size:36px;">📅</div>
+            <div>
+                <div style="font-size:13px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">Attendance</div>
+                <div style="font-size:22px;font-weight:700;color:#1a2035;">Track</div>
+            </div>
+        </div>
+    </a>
+</div>
+
+<div class="content-card">
+    <div class="content-card-header">
+        <span class="content-card-title">🎓 Welcome to DBFIRSTDEMO</span>
+    </div>
+    <div class="content-card-body padded">
+        <p style="color:#6b7280;font-size:14px;margin:0;">
+            Manage your student records, track academic performance, and review audit logs — all from one place.
+            Use the sidebar to navigate between sections.
+        </p>
+    </div>
+</div>

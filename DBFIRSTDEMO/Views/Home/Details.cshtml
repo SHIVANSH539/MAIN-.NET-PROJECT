@@ -1,0 +1,98 @@
+﻿@model DBFIRSTDEMO.Models.Student
+@using DBFIRSTDEMO.Models
+@{
+    ViewData["Title"] = "Student Details";
+    var marks = ViewData["Marks"] as List<StudentMark> ?? new List<StudentMark>();
+}
+
+<div class="page-header">
+    <h1>Student Details</h1>
+    <a asp-action="List" class="btn btn-outline">← Back to List</a>
+</div>
+
+<!-- Student Info Card -->
+<div class="content-card" style="margin-bottom:20px;">
+    <div class="content-card-header">
+        <span class="content-card-title">👨‍🎓 @Model.Name</span>
+        <span class="badge-status badge-primary">Roll #@Model.Roll</span>
+    </div>
+    <div class="content-card-body">
+        <table class="detail-table">
+            <tr>
+                <th>Roll Number</th>
+                <td>@Model.Roll</td>
+            </tr>
+            <tr>
+                <th>Full Name</th>
+                <td style="font-weight:600;">@Model.Name</td>
+            </tr>
+            <tr>
+                <th>Gender</th>
+                <td>@Model.StuGender</td>
+            </tr>
+            <tr>
+                <th>Age</th>
+                <td>@Model.Age years</td>
+            </tr>
+            <tr>
+                <th>Country</th>
+                <td>@(Model.Country?.Name ?? "N/A")</td>
+            </tr>
+            <tr>
+                <th>State</th>
+                <td>@(Model.State?.Name ?? "N/A")</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- Marks Card -->
+<div class="content-card">
+    <div class="content-card-header">
+        <span class="content-card-title">📝 Academic Marks</span>
+        <span class="badge-status badge-secondary">@marks.Count subject(s)</span>
+    </div>
+    <div class="content-card-body">
+        @if (marks.Any())
+        {
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks Obtained</th>
+                        <th>Total Marks</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var mark in marks)
+                    {
+                        var pct = mark.TotalMarks > 0 ? (mark.MarksObtained / mark.TotalMarks * 100) : 0;
+                        <tr>
+                            <td style="font-weight:600;">@mark.Subject</td>
+                            <td>@mark.MarksObtained</td>
+                            <td>@mark.TotalMarks</td>
+                            <td>
+                                <span class="badge-status @(pct >= 50 ? "badge-success" : "badge-danger")">
+                                    @pct.ToString("F1")%
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-icon">📝</div>
+                <p>No marks recorded for this student.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<div style="margin-top:16px;">
+    <a asp-action="Edit" asp-route-id="@Model.Roll" class="btn btn-warning">Edit Student</a>
+    <a asp-action="List" class="btn btn-secondary" style="margin-left:8px;">Back to List</a>
+</div>

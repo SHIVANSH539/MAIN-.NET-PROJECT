@@ -1,0 +1,41 @@
+@model IEnumerable<DBFIRSTDEMO.Controllers.LocationReportViewModel>
+
+@{
+    ViewData["Title"] = "Location Joins";
+}
+
+<div class="page-header">
+    <h1>SQL Inner Join Demo</h1>
+    <a asp-action="CascadingDemo" class="btn btn-primary">Try Cascading Dropdowns →</a>
+</div>
+
+<p class="text-muted" style="margin-bottom: 20px;">
+    This table demonstrates a <strong>3-table Inner Join</strong> (Cities → States → Countries) using LINQ/Entity Framework.
+</p>
+
+<div class="content-card">
+    <div class="content-card-header">
+        <span class="content-card-title">Location Master List</span>
+    </div>
+    <div class="content-card-body">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>City</th>
+                    <th>State</th>
+                    <th>Country</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="font-weight:600;">@item.CityName</td>
+                        <td>@item.StateName</td>
+                        <td><span class="badge-status badge-primary">@item.CountryName</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

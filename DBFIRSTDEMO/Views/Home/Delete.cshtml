@@ -1,0 +1,52 @@
+﻿@model DBFIRSTDEMO.Models.Student
+
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<div class="page-header">
+    <h1>Delete Student</h1>
+</div>
+
+<div class="form-card" style="border:1px solid #fecaca;">
+    <h2 style="color:#dc2626;">⚠️ Confirm Deletion</h2>
+
+    <p style="color:#6b7280;margin-bottom:20px;">
+        You are about to permanently delete this student record. This action cannot be undone.
+    </p>
+
+    <div class="content-card" style="margin-bottom:22px;">
+        <div class="content-card-body">
+            <table class="detail-table">
+                <tr>
+                    <th>Roll</th>
+                    <td>@Model.Roll</td>
+                </tr>
+                <tr>
+                    <th>Name</th>
+                    <td style="font-weight:600;">@Model.Name</td>
+                </tr>
+                <tr>
+                    <th>Gender</th>
+                    <td>@Model.StuGender</td>
+                </tr>
+                <tr>
+                    <th>DOB</th>
+                    <td>@Model.DOB?.ToShortDateString()</td>
+                </tr>
+                <tr>
+                    <th>Age</th>
+                    <td>@Model.Age years</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Roll" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">🗑 Yes, Delete</button>
+            <a asp-action="List" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

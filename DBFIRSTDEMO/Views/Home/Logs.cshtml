@@ -1,0 +1,47 @@
+﻿@model List<DBFIRSTDEMO.Models.AuditLog>
+
+@{
+    ViewData["Title"] = "Audit Logs";
+}
+
+<div class="page-header">
+    <h1>Audit Logs</h1>
+    <span class="badge-status badge-secondary">@Model.Count entries</span>
+</div>
+
+<div class="content-card">
+    <div class="content-card-header">
+        <span class="content-card-title">📋 Activity History</span>
+    </div>
+    <div class="content-card-body">
+        @if (Model.Any())
+        {
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:70px;">#</th>
+                        <th>Message</th>
+                        <th style="width:200px;">Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var log in Model)
+                    {
+                        <tr>
+                            <td><span class="badge-status badge-secondary">@log.Id</span></td>
+                            <td>@log.Message</td>
+                            <td style="font-size:12px;color:#9ca3af;">@log.CreatedAt</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-icon">📋</div>
+                <p>No audit logs recorded yet.</p>
+            </div>
+        }
+    </div>
+</div>

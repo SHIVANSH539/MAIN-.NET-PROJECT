@@ -1,0 +1,105 @@
+﻿@model DBFIRSTDEMO.Models.Student
+
+@{
+    ViewData["Title"] = "Create Student";
+}
+
+<div class="page-header">
+    <h1>Create Student</h1>
+    <a asp-action="List" class="btn btn-outline">← Back to List</a>
+</div>
+
+<div class="form-card">
+    <h2>New Student</h2>
+    <form asp-action="Create" method="post">
+
+        <div class="form-group">
+            <label asp-for="Name">Name <span class="text-danger">*</span></label>
+            <input asp-for="Name" class="form-control" placeholder="Enter full name" />
+            <span asp-validation-for="Name" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="StuGender">Gender <span class="text-danger">*</span></label>
+            <select asp-for="StuGender" class="form-control">
+                <option value="">— Select Gender —</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Others</option>
+            </select>
+            <span asp-validation-for="StuGender" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email">Email <span class="text-danger">*</span></label>
+            <input asp-for="Email" class="form-control" placeholder="email@example.com" />
+            <span asp-validation-for="Email" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">@*for country code*@
+            <label asp-for="CountryId">Country <span class="text-danger">*</span></label>
+            <select asp-for="CountryId" id="countrySelect" class="form-control" asp-items="ViewBag.Countries">
+                <option value="">— Select Country —</option>
+            </select>
+            <span asp-validation-for="CountryId" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">@*for state code*@
+            <label asp-for="StateId">State <span class="text-danger">*</span></label>
+            <select asp-for="StateId" id="stateSelect" class="form-control" disabled>
+                <option value="">— Select State —</option>
+            </select>
+            <span asp-validation-for="StateId" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DOB">Date of Birth <span class="text-danger">*</span></label>
+            <input asp-for="DOB" type="date" class="form-control" />
+            <span asp-validation-for="DOB" class="field-validation-error" id="dobError"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">✓ Save Student</button>
+            <a asp-action="List" class="btn btn-secondary">Cancel</a>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+
+    <script>
+        document.getElementById('DOB').addEventListener('change', function () {
+            var dob = new Date(this.value);
+            var today = new Date();
+            var age = today.getFullYear() - dob.getFullYear();
+            var m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+
+            var errorSpan = document.getElementById('dobError');
+            if (age < 18) {
+                errorSpan.textContent = "Student must be at least 18 years old.";
+                errorSpan.className = "field-validation-error";
+            } else {
+                errorSpan.textContent = "";
+            }
+        });
+
+        $(document).ready(function () {
+            $("#countrySelect").change(function () {
+                var countryId = $(this).val(); //gettting id of the country
+                $("#stateSelect").empty().append('<option value="">— Select State —</option>').prop('disabled', true);
+
+                if (countryId) {
+                    $.getJSON('@Url.Action("GetStatesByCountry")', { countryId: countryId }, function (data) { //this data gets us the json package
+                        $.each(data, function (i, state) {
+                            $("#stateSelect").append('<option value="' + state.id + '">' + state.name + '</option>');
+                        });
+                        $("#stateSelect").prop('disabled', false);
+                    });
+                }
+            });
+        });
+    </script>
+}
