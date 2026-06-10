@@ -36,10 +36,16 @@ namespace DBFIRSTDEMO.Controllers
                 var inputEmail = model.EmailAddress?.Trim() ?? "";
                 var inputPassword = model.Password ?? "";
 
-                // Check database for user
+                // Check database for user (exact match)
                 var user = _context.Users.FirstOrDefault(u => 
-                    u.Email.ToLower() == inputEmail.ToLower() && 
+                    u.Email == inputEmail && 
                     u.Password == inputPassword);
+
+                // Re-verify in memory for strict case sensitivity (C# level)
+                if (user != null && (user.Email != inputEmail || user.Password != inputPassword))
+                {
+                    user = null; // Forces failure if case doesn't match exactly
+                }
 
                 if (user != null)
                 {

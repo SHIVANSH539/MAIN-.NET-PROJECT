@@ -1,4 +1,4 @@
-﻿using DBFIRSTDEMO.BL.Interfaces;
+using DBFIRSTDEMO.BL.Interfaces;
 using DBFIRSTDEMO.DAL.Interfaces;
 using DBFIRSTDEMO.Models;
 using NuGet.Protocol.Core.Types;
@@ -10,11 +10,13 @@ namespace DBFIRSTDEMO.BL.Services
     {
         private readonly IStudentRepository _repo;
         private readonly IStudentMarkRepository _markRepo;
+        private readonly IAttendanceRepository _attendanceRepo;
 
-        public StudentService(IStudentRepository repo, IStudentMarkRepository markRepo)
+        public StudentService(IStudentRepository repo, IStudentMarkRepository markRepo, IAttendanceRepository attendanceRepo)
         {
             _repo = repo;
             _markRepo = markRepo;
+            _attendanceRepo = attendanceRepo;
         }//dependency injection
 
         public async Task<PaginatedList<Student>> GetAllAsync(string search = null, int pageIndex = 1, int pageSize = 10)
@@ -54,11 +56,20 @@ namespace DBFIRSTDEMO.BL.Services
 
         public void Delete(int id)
         {
+            // Check for student marks
             var marks = _markRepo.GetByStudentId(id);
             if (marks != null && marks.Count > 0)
             {
                 throw new Exception("Cannot delete student because they have associated marks. Please delete the marks first.");
             }
+
+            // Check for attendance records
+            var attendanceRecords = _attendanceRepo.GetByStudentRollAsync(id).Result; // Using .Result since Delete is synchronous but repo is async
+            if (attendanceRecords != null && attendanceRecords.Count > 0)
+            {
+                throw new Exception("Cannot delete student because they have associated attendance records. Please delete the attendance records first.");
+            }
+
             _repo.Delete(id);
         }
         public bool EmailExists(string email)

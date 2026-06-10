@@ -1,4 +1,4 @@
-﻿using DBFIRSTDEMO.BL.Interfaces;
+using DBFIRSTDEMO.BL.Interfaces;
 using DBFIRSTDEMO.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

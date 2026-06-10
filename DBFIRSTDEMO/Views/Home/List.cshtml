@@ -1,4 +1,4 @@
-﻿@model DBFIRSTDEMO.Models.PaginatedList<DBFIRSTDEMO.Models.Student>
+@model DBFIRSTDEMO.Models.PaginatedList<DBFIRSTDEMO.Models.Student>
 
 @{
     ViewData["Title"] = "Students";
@@ -170,14 +170,18 @@ else
             if (!form.valid()) return;
 
             $.post('@Url.Action("Edit")', form.serialize(), function (response) {
-                if (response.success) {
+                if (typeof response === "object" && response.success) {
                     $("#editModal").modal('hide');
                     toastr.success(response.message);
                     location.reload();
                 } else {
-                    toastr.error(response.message || "Failed to update.");
-                    if (response.html) {
-                         $("#editModalBody").html(response.html);
+                    // Validation failed or other error
+                    if (typeof response === "string") {
+                        // It's the partial view HTML with validation errors
+                        $("#editModalBody").html(response);
+                        toastr.error("Please correct the validation errors.");
+                    } else {
+                        toastr.error(response.message || "Failed to update.");
                     }
                 }
             });

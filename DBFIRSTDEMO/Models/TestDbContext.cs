@@ -67,7 +67,7 @@ public partial class TestDbContext : DbContext //constructor
                 .HasForeignKey(d => d.StateId)
                 .IsRequired(false);
 
-            /
+            
             entity.Ignore(e => e.Age);
         });
     

@@ -121,7 +121,7 @@ namespace DBFIRSTDEMO.Controllers
             }
         }
 
-        public async Task<IActionResult> ExportToExcel()
+        public async Task<IActionResult> ExportToExcel() //export to excel button used
         {
             var marks = _service.GetAll();
             var students = await _studentService.GetAllAsync(null, 1, 1000);
@@ -175,7 +175,7 @@ namespace DBFIRSTDEMO.Controllers
             }
         }
 
-        public async Task<IActionResult> ExportToPdf()
+        public async Task<IActionResult> ExportToPdf() //export to pdf button used for exxporting the date there
         {
             var marks = _service.GetAll();
             var students = await _studentService.GetAllAsync(null, 1, 1000);

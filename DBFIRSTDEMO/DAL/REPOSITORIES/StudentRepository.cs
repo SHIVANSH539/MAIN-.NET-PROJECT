@@ -25,7 +25,7 @@ namespace DBFIRSTDEMO.DAL.Repositories
 
             if (!string.IsNullOrEmpty(search)) 
             {
-                query = query.Where(s => s.Name.Contains(search) //if user something to find in the page|| s.Email.Contains(search));
+                query = query.Where(s => s.Name.Contains(search)); //if user something to find in the page|| s.Email.Contains(search));
             }
 
             return await PaginatedList<Student>.CreateAsync(query.OrderBy(s => s.Roll), pageIndex, pageSize);
@@ -44,7 +44,7 @@ namespace DBFIRSTDEMO.DAL.Repositories
                            .Include(s => s.State)
                            .FirstOrDefault(s => s.Roll == id);
         }
-
+        
         public void Add(Student student)//INference class
         {
             student.Roll = 0;

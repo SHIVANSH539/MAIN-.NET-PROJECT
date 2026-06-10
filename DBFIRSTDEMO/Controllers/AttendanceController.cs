@@ -82,6 +82,7 @@ namespace DBFIRSTDEMO.Controllers
             if (ModelState.IsValid)
             {
                 await _attendanceService.UpdateAsync(attendance);
+                //website can now talk to the server without again refreshing the page
                 if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
                 {
                     return Json(new { success = true, message = "Attendance updated successfully!" });
@@ -89,7 +90,7 @@ namespace DBFIRSTDEMO.Controllers
                 TempData["Success"] = "Attendance updated successfully!";
                 return RedirectToAction("Index");
             }
-
+           //json used to fasten the process by sending the data or text to the browser,much smaller than whole page
             var errors = string.Join(" | ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
             if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
             {

@@ -11,6 +11,12 @@
     </div>
 
     <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
         <label asp-for="StuGender" class="form-label">Gender</label>
         <select asp-for="StuGender" class="form-select">
             <option value="">— Select Gender —</option>
