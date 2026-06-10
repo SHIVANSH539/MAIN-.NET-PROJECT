@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DBFIRSTDEMO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DBFIRSTDEMO.styles.css" asp-append-version="true" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- ===== SIDEBAR ===== -->
+    <nav class="sidebar">
+        <a class="sidebar-brand" asp-controller="Home" asp-action="Index">
+            <div class="sidebar-brand-icon">🎓</div>
+            <span class="sidebar-brand-text">DBFIRSTDEMO</span>
+        </a>
+
+        <span class="sidebar-section-label">Main Menu</span>
+
+        <ul class="sidebar-nav">
+            <li>
+                <a asp-controller="Home" asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Home" asp-action="List"
+                   class="@(ViewContext.RouteData.Values["action"]?.ToString() == "List" ? "active" : "")">
+                    <span class="nav-icon">👨‍🎓</span>
+                    <span class="nav-label">Students</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="StudentMark" asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "StudentMark" ? "active" : "")">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Student Marks</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Staff" asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Staff" ? "active" : "")">
+                    <span class="nav-icon">👩‍🏫</span>
+                    <span class="nav-label">Staff Members</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Attendance" asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Attendance" ? "active" : "")">
+                    <span class="nav-icon">📅</span>
+                    <span class="nav-label">Student Attendance</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Home" asp-action="Logs"
+                   class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Logs" ? "active" : "")">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">Audit Logs</span>
+                </a>
+            </li>
+        </ul>
+
+        <hr class="sidebar-divider" />
+
+        <div class="sidebar-footer">
+            <a asp-controller="Home" asp-action="Privacy">
+                <span class="nav-icon">🔒</span>
+                <span>Privacy</span>
+            </a>
+            <hr class="sidebar-divider" style="margin: 0.5rem 0; opacity: 0.1;" />
+            <form asp-controller="Account" asp-action="Logout" method="post" id="logoutForm" style="display: inline;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-logout" style="background:none; border:none; color:inherit; padding:0; font:inherit; cursor:pointer; display: flex; align-items: center; width: 100%; gap: 12px; padding: 12px 16px; border-radius: 8px; transition: all 0.2s;">
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+        <!-- Top bar -->
+        <div class="topbar">
+            <h2 class="topbar-title">@(ViewData["Title"] ?? "Dashboard")</h2>
+            <div class="topbar-right">
+                <span style="font-size:12px; color:#9ca3af;">© 2026 DBFIRSTDEMO</span>
+            </div>
+        </div>
+
+        <!-- Page Body -->
+        <div class="page-content">
+            <main role="main">
+                @RenderBody()
+            </main>
+        </div>
+
+        <footer class="app-footer">
+            © 2026 - DBFIRSTDEMO &nbsp;·&nbsp;
+            <a asp-controller="Home" asp-action="Privacy" style="color:#9ca3af;">Privacy</a>
+        </footer>
+    </div>
+
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script>
+    $(document).ready(function () {
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "timeOut": "3000"
+        };
+
+        var success = '@TempData["Success"]';
+        var error   = '@TempData["Error"]';
+        var info    = '@TempData["Info"]';
+
+        if (success) toastr.success(success);
+        if (error)   toastr.error(error);
+        if (info)    toastr.info(info);
+    });
+</script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

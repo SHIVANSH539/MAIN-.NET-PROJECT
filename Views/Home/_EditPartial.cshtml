@@ -1,0 +1,80 @@
+@model DBFIRSTDEMO.Models.Student
+
+<form id="editStudentForm" asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Roll" />
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" class="form-control" placeholder="Enter full name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" placeholder="Enter email address" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StuGender" class="form-label">Gender</label>
+        <select asp-for="StuGender" class="form-select">
+            <option value="">— Select Gender —</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Others</option>
+        </select>
+        <span asp-validation-for="StuGender" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DOB" class="form-label">Date of Birth</label>
+        <input asp-for="DOB" type="date" class="form-control" />
+        <span asp-validation-for="DOB" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CountryId" class="form-label">Country</label>
+        <select asp-for="CountryId" id="editCountrySelect" class="form-select" asp-items="ViewBag.Countries">
+            <option value="">— Select Country —</option>
+        </select>
+        <span asp-validation-for="CountryId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StateId" class="form-label">State</label>
+        <select asp-for="StateId" id="editStateSelect" class="form-select">
+            <option value="">— Select State —</option>
+        </select>
+        <span asp-validation-for="StateId" class="text-danger"></span>
+    </div>
+</form>
+
+<script>
+    $.validator.unobtrusive.parse("#editStudentForm");
+
+    $(document).ready(function () {
+        function loadStates(countryId, selectedStateId) {
+            $("#editStateSelect").empty().append('<option value="">— Select State —</option>');
+            if (countryId) {
+                $.getJSON('@Url.Action("GetStatesByCountry")', { countryId: countryId }, function (data) {
+                    $.each(data, function (i, state) {
+                        var selected = state.id == selectedStateId ? "selected" : "";
+                        $("#editStateSelect").append('<option value="' + state.id + '" ' + selected + '>' + state.name + '</option>');
+                    });
+                });
+            }
+        }
+
+        // Initial load
+        var initialCountry = $("#editCountrySelect").val();
+        var initialState = '@Model.StateId';
+        if (initialCountry) {
+            loadStates(initialCountry, initialState);
+        }
+
+        $("#editCountrySelect").change(function () {
+            loadStates($(this).val(), null);
+        });
+    });
+</script>

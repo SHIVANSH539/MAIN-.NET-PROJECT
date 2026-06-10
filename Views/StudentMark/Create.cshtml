@@ -1,0 +1,59 @@
+@model DBFIRSTDEMO.Models.StudentMark
+
+@{
+    ViewData["Title"] = "Add Student Marks";
+}
+
+<div class="page-header">
+    <h1>Add Student Marks</h1>
+    <a asp-action="Index" class="btn btn-outline">← Back to List</a>
+</div>
+
+<div class="form-card">
+    <h2>New Mark Entry</h2>
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" style="display:none;"></div>
+
+        <div class="form-group">
+            <label>Select Student <span class="text-danger">*</span></label>
+            <select asp-for="StudentRoll" class="form-control" asp-items="ViewBag.StudentRoll">
+                <option value="">— Select Student —</option>
+            </select>
+            <span asp-validation-for="StudentRoll" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Subject">Subject <span class="text-danger">*</span></label>
+            <select asp-for="Subject" class="form-control">
+                <option value="">— Select Subject —</option>
+                <option>English</option>
+                <option>Hindi</option>
+                <option>Maths</option>
+                <option>Science</option>
+                <option>Social Science</option>
+            </select>
+            <span asp-validation-for="Subject" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MarksObtained">Marks Obtained <span class="text-danger">*</span></label>
+            <input asp-for="MarksObtained" class="form-control" type="number" step="0.01" placeholder="e.g. 85" />
+            <span asp-validation-for="MarksObtained" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="TotalMarks">Total Marks <span class="text-danger">*</span></label>
+            <input asp-for="TotalMarks" class="form-control" type="number" step="0.01" placeholder="e.g. 100" />
+            <span asp-validation-for="TotalMarks" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">✓ Save Marks</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

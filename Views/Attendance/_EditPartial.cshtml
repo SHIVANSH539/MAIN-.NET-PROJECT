@@ -1,0 +1,28 @@
+@model DBFIRSTDEMO.Models.Attendance
+
+<form id="editForm">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="CreatedAt" />
+
+    <div class="form-group mb-3">
+        <label asp-for="StudentRoll" class="form-label fw-bold">Student</label>
+        <select asp-for="StudentRoll" class="form-select" asp-items="ViewBag.Students" disabled></select>
+        <input type="hidden" asp-for="StudentRoll" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="AttendanceDate" class="form-label fw-bold">Date</label>
+        <input asp-for="AttendanceDate" class="form-control" type="date" />
+        <span asp-validation-for="AttendanceDate" class="text-danger small"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Status" class="form-label fw-bold">Status</label>
+        <select asp-for="Status" class="form-select">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+            <option value="Late">Late</option>
+        </select>
+        <span asp-validation-for="Status" class="text-danger small"></span>
+    </div>
+</form>

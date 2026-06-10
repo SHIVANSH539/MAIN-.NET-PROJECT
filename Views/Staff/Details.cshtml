@@ -1,0 +1,32 @@
+@model DBFIRSTDEMO.Models.Staff
+
+@{
+    ViewData["Title"] = "Staff Details";
+}
+
+<div class="page-header">
+    <h1>Staff Details</h1>
+    <a asp-action="Index" class="btn btn-outline">← Back to List</a>
+</div>
+
+<div class="form-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 15px; margin-bottom: 20px;">
+        <h2>@Model.Name</h2>
+        <span class="badge-status badge-primary">ID: @Model.Id</span>
+    </div>
+    
+    <div style="padding: 10px 0;">
+        <dl class="row" style="display: grid; grid-template-columns: 150px 1fr; gap: 15px; margin-bottom: 20px;">
+            <dt style="font-weight: 600; color: #4b5563;">Department</dt>
+            <dd>@Model.Department</dd>
+
+            <dt style="font-weight: 600; color: #4b5563;">Designation</dt>
+            <dd>@Model.Designation</dd>
+        </dl>
+    </div>
+
+    <div class="form-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit Staff</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

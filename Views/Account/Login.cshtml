@@ -1,0 +1,145 @@
+@model DBFIRSTDEMO.Models.LoginViewModel
+@{
+    Layout = null; // No layout for the login portal to match the look
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Student Management System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @*@<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">*@
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Outfit', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .brand-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .brand-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a73e8;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .portal-subtitle {
+            color: #5f6368;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .divider {
+             border-top: 1px solid #e8eaed;
+             margin: 1.5rem 0;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #3c4043;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-label .required {
+            color: #d93025;
+        }
+
+        .form-control {
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #1a73e8;
+            box-shadow: none;
+        }
+
+        .btn-login {
+            background-color: #1a73e8;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2.5rem;
+            border-radius: 8px;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-login:hover {
+            background-color: #1557b0;
+        }
+
+        .forgot-password {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .text-danger {
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="brand-container">
+            <div class="brand-title">Student Management System</div>
+            <div class="portal-subtitle">Welcome back, please login to continue</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="mb-4">
+                <label asp-for="EmailAddress" class="form-label">Email Address <span class="required">*</span></label>
+                <input asp-for="EmailAddress" class="form-control" placeholder="Enter your email" />
+                <span asp-validation-for="EmailAddress" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label">Password <span class="required">*</span></label>
+                <input asp-for="Password" class="form-control" type="password" placeholder="Enter your password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn-login w-100">Login</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+﻿@model DBFIRSTDEMO.Models.Student
+
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<div class="page-header">
+    <h1>Edit Student</h1>
+    <a asp-action="List" class="btn btn-outline">← Back to List</a>
+</div>
+
+<div class="form-card">
+    <h2>Update Student — Roll #@Model.Roll</h2>
+    <form asp-action="Edit" method="post">
+
+        <input type="hidden" asp-for="Roll" />
+
+        <div class="form-group">
+            <label asp-for="Name">Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Enter full name" />
+            <span asp-validation-for="Name" class="field-validation-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="StuGender">Gender</label>
+            <select asp-for="StuGender" class="form-control">
+                <option value="">— Select Gender —</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Others</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DOB">Date of Birth</label>
+            <input asp-for="DOB" type="date" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CountryId">Country</label>
+            <select asp-for="CountryId" id="countrySelect" class="form-control" asp-items="ViewBag.Countries">
+                <option value="">— Select Country —</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="StateId">State</label>
+            <select asp-for="StateId" id="stateSelect" class="form-control">
+                <option value="">— Select State —</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">✓ Update</button>
+            <a asp-action="List" class="btn btn-secondary">Cancel</a>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        $(document).ready(function () {
+            function loadStates(countryId, selectedStateId) {
+                $("#stateSelect").empty().append('<option value="">— Select State —</option>');
+                if (countryId) {
+                    $.getJSON('@Url.Action("GetStatesByCountry")', { countryId: countryId }, function (data) {
+                        $.each(data, function (i, state) {
+                            var selected = state.id == selectedStateId ? "selected" : "";
+                            $("#stateSelect").append('<option value="' + state.id + '" ' + selected + '>' + state.name + '</option>');
+                        });
+                    });
+                }
+            }
+
+            // Initial load
+            var initialCountry = $("#countrySelect").val();
+            var initialState = '@Model.StateId';
+            if (initialCountry) {
+                loadStates(initialCountry, initialState);
+            }
+
+            $("#countrySelect").change(function () {
+                loadStates($(this).val(), null);
+            });
+        });
+    </script>
+}
